@@ -1,11 +1,18 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from 'vue'
+const name: string = 'Shawn'
+const role: string = 'Junior Full Stack Developer'
+const isAvailable = ref<boolean>(true)
+function flipAvailability() {
+  isAvailable.value = !isAvailable.value
+}
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <h2>{{ name }}</h2>
+  <p>{{ role }}</p>
+  <p>{{ isAvailable ? 'Available' : 'Busy' }}</p>
+  <button @click="flipAvailability">Switch</button>
 </template>
 
 <style scoped></style>
