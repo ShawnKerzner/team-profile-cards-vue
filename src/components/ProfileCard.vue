@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-const name: string = 'Shawn'
-const role: string = 'Junior Full Stack Developer'
+defineProps<{ name: string; role: string }>()
 const isAvailable = ref<boolean>(true)
 function flipAvailability() {
   isAvailable.value = !isAvailable.value
