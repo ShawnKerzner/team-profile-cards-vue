@@ -6,7 +6,7 @@ interface TeamMember {
   role: string
 }
 
-const Team: TeamMember[] = [
+const team: TeamMember[] = [
   { id: 1, name: 'Shawn Kerzner', role: 'Fullstack Engineer' },
   { id: 2, name: 'Sahar Aviv', role: 'SOC 2 Analyst' },
   { id: 3, name: 'Becky Litvinksi', role: 'Director of Silliness' },
@@ -16,7 +16,7 @@ const Team: TeamMember[] = [
 
 <template>
   <main>
-    <ProfileCard v-for="member in Team" :key="member.id" :name="member.name" :role="member.role" />
+    <ProfileCard v-for="member in team" :key="member.id" :name="member.name" :role="member.role" />
   </main>
 </template>
 

@@ -10,6 +10,7 @@ function flipAvailability() {
 <template>
   <h2>{{ name }}</h2>
   <p>{{ role }}</p>
-  <p>{{ isAvailable ? 'Available' : 'Busy' }}</p>
+  <p v-if="isAvailable">Available</p>
+  <p v-else="!isAvailable">Busy</p>
   <button @click="flipAvailability">Switch</button>
 </template>
