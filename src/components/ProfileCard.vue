@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { computed } from 'vue'
-const props = defineProps<{ name: string; role: string }>()
+const props = defineProps<{ name: string; role: string; id: number }>()
+const emit = defineEmits<{ remove: [id: number] }>()
 const initials = computed(() => {
   const newString: string[] = []
   const nameArray: string[] = props.name.split('')
@@ -30,4 +31,5 @@ function flipAvailability() {
   <p v-if="isAvailable">Available</p>
   <p v-else="!isAvailable">Busy</p>
   <button @click="flipAvailability">Switch</button>
+  <button @click="emit('remove', id)">Remove</button>
 </template>
